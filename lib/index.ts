@@ -1,5 +1,4 @@
 import * as cdk from 'aws-cdk-lib';
-import { Repository } from 'aws-cdk-lib/aws-ecr';
 import { ArnPrincipal, Role } from 'aws-cdk-lib/aws-iam';
 import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { Construct } from 'constructs';
@@ -37,17 +36,10 @@ export class AutostradaStack extends cdk.Stack {
     frontendBucket.grantReadWrite(githubActionsUser);
 
     /**
-     * Creates an ECR repository for the service and the plugin
+     * The ECR repositories were deleted out of band (stack drift, autostrada#2);
+     * no workflow pushes images here any more, so they are no longer declared.
+     * CDK's default RETAIN policy orphans them from the stack without a delete.
      */
-    const repository = new Repository(this, `${this.stackName}EcrRepository`, {
-      repositoryName: `${this.stackName.toLocaleLowerCase()}`,
-    });
-
-    /**
-     * Permissions for the ECR repositories
-     */
-    repository.grantPullPush(githubActionsUser);
-
 
     /**
      * Log Group

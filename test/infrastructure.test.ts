@@ -19,3 +19,7 @@ test('does not expose deployment credentials through stack outputs', () => {
   expect(outputs).not.toContain('AutostradaGithubActionsAccessKey');
   expect(outputs).not.toContain('SecretAccessKey');
 });
+
+test('does not declare the out-of-band-deleted ECR repositories', () => {
+  synthesize().resourceCountIs('AWS::ECR::Repository', 0);
+});

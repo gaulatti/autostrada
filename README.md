@@ -34,11 +34,12 @@ The single CDK stack in `lib/` declares:
 - S3 buckets `autostrada-frontend` and `autostrada-assets`;
 - one CloudFront distribution, origin access identity, cache policy, response
   headers policy, and the `autostrada` Route 53 CNAME;
-- ECR repository `autostrada`;
+- no ECR repository: both `autostrada` and `wiphala-plugin-autostrada` were
+  deleted out of band and are orphaned from the stack (issue #2);
 - CloudWatch log groups `/services/autostrada` and
   `/n8n/plugin/autostrada`, each with seven-day retention;
 - IAM user `autostrada-github-actions-user`, its legacy access-key resource,
-  related least-scope bucket/ECR/invalidation policy, and role
+  related least-scope bucket/invalidation policy, and role
   `AutostradaServiceRole`.
 
 The access-key resource remains only because deleting or replacing a live
