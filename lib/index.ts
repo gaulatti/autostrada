@@ -4,6 +4,7 @@ import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { Construct } from 'constructs';
 import { createCNAME, createDistribution, createHostedZone, createZoneCertificate } from './network';
 import { createPermissions } from './permissions';
+import { createFrontendDeployRole } from './permissions/frontend-deploy-role';
 import { createBuckets } from './storage';
 
 export class AutostradaStack extends cdk.Stack {
@@ -60,6 +61,12 @@ export class AutostradaStack extends cdk.Stack {
      */
     const { distribution } = createDistribution(this, frontendBucket, certificate);
     distribution.grantCreateInvalidation(githubActionsUser);
+
+    /**
+     * GitHub OIDC deploy role for autostrada-frontend (autostrada#2), off unless
+     * deployed with `-c frontendDeployRole=true`.
+     */
+    createFrontendDeployRole(this, frontendBucket, distribution);
 
     /**
      * Creates the CNAME for the distribution.
